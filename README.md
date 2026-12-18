@@ -1,4 +1,4 @@
-# gar-board-m5sticks3
+# evv-board-m5sticks3
 
 M5Stack StickS3 (K150) の独立した基板定義とArduino USB/LCDアダプター。
 基板は端子・LCD・電源・物理ボタンを所有し、アプリの質問やセッションを解釈しません。
