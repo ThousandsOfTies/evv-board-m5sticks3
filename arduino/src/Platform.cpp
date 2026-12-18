@@ -1,5 +1,5 @@
-#include "GarStickS3.h"
-#include "gar_board_config.h"
+#include "EvvStickS3.h"
+#include "evv_board_config.h"
 #include <Arduino.h>
 #include <M5Unified.h>
 #include <algorithm>
@@ -12,7 +12,7 @@ namespace {
 Hooks callbacks;
 Hardware facts;
 lv_disp_buf_t drawBuffer;
-lv_color_t pixels[gar_board::display::width*16];
+lv_color_t pixels[evv_board::display::width*16];
 uint32_t clockAt=0,batteryAt=0,chargeAt=0;
 bool usbConnected=false;
 bool recording=false;
@@ -39,7 +39,7 @@ void readUsb() {
 }
 void begin(const Options& options,Hooks hooks) {
   callbacks=std::move(hooks);
-  Serial.begin(gar_board::usb::baud);
+  Serial.begin(evv_board::usb::baud);
   auto config=M5.config();config.internal_mic=true;config.internal_spk=false;
   M5.begin(config); // M5Unified detects StickS3; never force a Plus2 fallback.
   M5.Mic.end(); // Recording is explicitly enabled only while requested.
@@ -47,7 +47,7 @@ void begin(const Options& options,Hooks hooks) {
   facts.battery=std::max(0,static_cast<int>(M5.Power.getBatteryLevel()));
   facts.charging=M5.Power.isCharging()==m5::Power_Class::is_charging;
   facts.width=M5.Display.width();facts.height=M5.Display.height();facts.board=static_cast<int>(M5.getBoard());
-  lv_init();lv_disp_buf_init(&drawBuffer,pixels,nullptr,gar_board::display::width*16);
+  lv_init();lv_disp_buf_init(&drawBuffer,pixels,nullptr,evv_board::display::width*16);
   lv_disp_drv_t driver;lv_disp_drv_init(&driver);driver.hor_res=facts.width;driver.ver_res=facts.height;
   driver.buffer=&drawBuffer;driver.flush_cb=flush;lv_disp_drv_register(&driver);
   clockAt=millis();
