@@ -1,0 +1,20 @@
+{
+  "soc": "esp32s3",
+  "profile": "arduino-esp32",
+  "memory": "sticks3.repl",
+  "boot": {
+    "package_efuse": 2097152,
+    "straps": 8
+  },
+  "display": {
+    "bus": "spi3",
+    "x": 52,
+    "y": 40,
+    "pwm_channel": 7
+  },
+  "codec": {
+    "controller": "ES8311",
+    "address": 24,
+    "bus": "i2s0"
+  }
+}

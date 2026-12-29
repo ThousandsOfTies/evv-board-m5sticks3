@@ -11,3 +11,7 @@ M5Stack StickS3 (K150) の独立した基板定義とArduino USB/LCDアダプタ
 - 公式資料から定義しています。2026-11-01にStickS3 Productでファームウェアのビルド成功を確認しました。書き込み・実機の電源制御は未検証です。
 
 出典: https://docs.m5stack.com/en/core/StickS3
+
+## PC での試験
+
+[StickS3 のバイナリ透過シミュレーション](simulation/renode/README.md)では、パッチ適用版 Renode とこのボードモデルで VibeRemote の実機用 BIN を無変更で起動しました。WebPanel で A・B 操作と SPI3 の液晶出力を確認済みです。専用 ELF による GPIO・SPI2・LCD の単体試験も別に実行できます。

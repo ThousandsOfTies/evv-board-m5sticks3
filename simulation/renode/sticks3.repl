@@ -1,0 +1,14 @@
+// StickS3 K150: 8 MiB flash and 8 MiB octal PSRAM.
+store: Memory.MappedMemory @ sysbus 0x10000000
+    size: 0x800000
+
+spiFlash: SPI.GenericSpiFlash @ spi1
+    underlyingMemory: store
+    manufacturerId: 0xef
+    memoryType: 0x40
+    extendedDeviceId: 0x00
+
+// Private backing for the 8 MiB octal PSRAM. Guest access uses the MMU.
+psram: Memory.MappedMemory @ sysbus 0x11000000
+    size: 0x800000
+
