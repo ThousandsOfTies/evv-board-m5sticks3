@@ -12,6 +12,11 @@ M5Stack StickS3 (K150) の独立した基板定義とArduino USB/LCDアダプタ
 
 出典: https://docs.m5stack.com/en/core/StickS3
 
+## ピン配置（公式資料）
+
+- [M5Stack StickS3 PinMap](https://docs.m5stack.com/en/core/StickS3#pinmap)
+- [公式ピン配置図（SVG）](https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1145/pinmap_hat2_host_v2.svg)
+
 ## PC での試験
 
 [StickS3 のバイナリ透過シミュレーション](simulation/renode/README.md)では、パッチ適用版 Renode とこのボードモデルで VibeRemote の実機用 BIN を無変更で起動しました。WebPanel で A・B 操作と SPI3 の液晶出力を確認済みです。専用 ELF による GPIO・SPI2・LCD の単体試験も別に実行できます。

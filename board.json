@@ -6,5 +6,9 @@
   "profiles": {
     "arduino-esp32": "profiles/arduino-esp32.json"
   },
-  "documentation": "README.md"
+  "documentation": "README.md",
+  "pinout": {
+    "page": "https://docs.m5stack.com/en/core/StickS3#pinmap",
+    "image": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1145/pinmap_hat2_host_v2.svg"
+  }
 }
